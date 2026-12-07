@@ -1,0 +1,14 @@
+import { DIAS, MESES } from './constants';
+export const norm = (s: unknown) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+export const clone = <T,>(o: T): T => JSON.parse(JSON.stringify(o));
+export const uid = (): string => crypto.randomUUID();
+export const pad = (n: number) => String(n).padStart(2, '0');
+export const iso = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const parse = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+export const br = (s?: string | null) => (s ? s.split('-').reverse().join('/') : '');
+export const addDays = (s: string, n: number) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+export const mondayOf = (s: string) => { const d = parse(s); const w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return iso(d); };
+export const today = () => iso(new Date());
+export const nowIso = () => new Date().toISOString();
+export const sortBy = <T,>(a: T[], f: (x: T) => string | number) => [...a].sort((x, y) => String(f(x)).localeCompare(String(f(y)), 'pt'));
+export const dateLong = (s: string) => { const d = parse(s); return `${DIAS[d.getDay()]}, ${pad(d.getDate())} de ${MESES[d.getMonth()].toLowerCase()} de ${d.getFullYear()}`; };

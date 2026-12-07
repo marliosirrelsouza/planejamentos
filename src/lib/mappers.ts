@@ -1,0 +1,11 @@
+import type { Turma, Objetivo, Atividade, Evento } from './types';
+/* linha do banco (snake_case) <-> tipos do app (camelCase) */
+type Row = Record<string, any>;
+export const turmaFromRow = (r: Row): Turma => ({ id: r.id, sigla: r.sigla, nome: r.nome, idade: r.idade ?? '', faixas: r.faixas ?? [], obs: r.obs ?? '' });
+export const turmaToRow = (t: Turma) => ({ id: t.id, sigla: t.sigla, nome: t.nome, idade: t.idade, faixas: t.faixas, obs: t.obs });
+export const objFromRow = (r: Row): Objetivo => ({ id: r.id, codigo: r.codigo ?? '', campo: r.campo, faixa: r.faixa, descricao: r.descricao, original: r.original ?? '', palavras: r.palavras ?? [], relacaoEF: r.relacao_ef ?? '', habilidades: r.habilidades ?? '', fonte: r.fonte ?? '' });
+export const objToRow = (o: Objetivo) => ({ id: o.id, codigo: o.codigo, campo: o.campo, faixa: o.faixa, descricao: o.descricao, original: o.original, palavras: o.palavras, relacao_ef: o.relacaoEF, habilidades: o.habilidades, fonte: o.fonte });
+export const actFromRow = (r: Row): Atividade => ({ id: r.id, nome: r.nome, faixas: r.faixas ?? [], categorias: r.categorias ?? [], habilidade: r.habilidade ?? '', campo: r.campo ?? '', objetivos: r.objetivo_ids ?? [], descricao: r.descricao ?? '', objetivoPed: r.objetivo_ped ?? '', materiais: r.materiais ?? [], espaco: r.espaco ?? '', desenvolvimento: r.desenvolvimento ?? '', adaptacoes: r.adaptacoes ?? '', seguranca: r.seguranca ?? '', tempo: r.tempo ?? 15, nivel: r.nivel ?? '', formato: r.formato ?? '', origem: r.origem ?? '', completa: r.completa ?? true });
+export const actToRow = (a: Atividade) => ({ id: a.id, nome: a.nome, faixas: a.faixas, categorias: a.categorias, habilidade: a.habilidade, campo: a.campo, objetivo_ids: a.objetivos, descricao: a.descricao, objetivo_ped: a.objetivoPed, materiais: a.materiais, espaco: a.espaco, desenvolvimento: a.desenvolvimento, adaptacoes: a.adaptacoes, seguranca: a.seguranca, tempo: a.tempo, nivel: a.nivel, formato: a.formato, origem: a.origem, completa: a.completa });
+export const evFromRow = (r: Row): Evento => ({ id: r.id, titulo: r.titulo, data: r.data, fim: r.fim ?? '', tipo: r.tipo ?? 'Data importante' });
+export const evToRow = (e: Evento) => ({ id: e.id, titulo: e.titulo, data: e.data, fim: e.fim || null, tipo: e.tipo });
