@@ -8,7 +8,7 @@ export const ROUTES: [string, string, string][] = [
   ['semanal', 'Planejamento semanal', 'week'], ['mensal', 'Planejamento mensal', 'month'], ['relatorios', 'Relatórios e pareceres', 'doc'], ['calendario', 'Calendário', 'cal'],
   ['favoritos', 'Favoritos', 'star'], ['turmas', 'Cadastro de turmas', 'users'], ['config', 'Configurações', 'gear']
 ];
-export const Logo = () => <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--sun-soft)" /><circle cx="26" cy="11" r="4.5" fill="var(--coral)" /><path d="M8 29c4-1 6-5 9-9s6-4 9-1" fill="none" stroke="var(--primary)" strokeWidth="3.5" strokeLinecap="round" /><circle cx="12" cy="14" r="3" fill="var(--leaf)" /></svg>;
+export const Logo = () => <svg width="42" height="42" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#00a6b5" /><stop offset=".55" stopColor="#7b61ff" /><stop offset="1" stopColor="#ff4d5e" /></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="14" fill="url(#lg)" /><circle cx="34" cy="13" r="6.5" fill="#ffc400" /><circle cx="19" cy="19" r="5" fill="#ffffff" /><path d="M12 36c4-1.5 6-5 9-9s6-4.5 10-1.5" fill="none" stroke="#7ed957" strokeWidth="4" strokeLinecap="round" /><circle cx="31" cy="30" r="4" fill="#ff4d5e" /></svg>;
 
 export default function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false); const loc = useLocation(); const { user, signOut } = useAuth();
